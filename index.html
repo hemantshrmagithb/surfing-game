@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Krabi Surf</title>
+<link rel="icon" href="/krabi.png">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-screen="home">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 3Q4 0 7 2L22 11Q24 12 22 13L7 22Q4 24 4 21Z"/></symbol>
+<symbol id="controller" viewBox="0 0 24 24"><path d="M7 5.5h10q3.5 0 4.5 6l1 5c.4 3-2 4-4 2l-3-3h-7l-3 3c-2 2-4.4 1-4-2l1-5q1-6 4.5-6Z"/><path d="M6 10.5h4m-2-2v4m8-1h.2m2-2h.2"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 1h10l-7 9h6L5 24l4-11H3Z"/></symbol>
+</defs></svg>
+<div id="world"></div>
+<main id="home">
+  <div class="location"><svg><use href="#pin"/></svg> Railay Beach, Thailand</div>
+  <div class="hero">
+    <h1><img src="/krabi.png" alt="Krabi Surf"></h1>
+    <button class="primary" id="start"><svg><use href="#play"/></svg>Start ride</button>
+    <button class="plain" data-help><svg><use href="#controller"/></svg>Controls</button>
+  </div>
+  <div class="record"><svg><use href="#cup"/></svg>Best score <b class="best">0</b></div>
+</main>
+<div id="hud" hidden>
+  <section class="score"><small>Score</small><strong id="score">0</strong><i id="combo"></i></section>
+  <div id="clock">1:30</div>
+  <section class="gauge"><div><svg><use href="#bolt"/></svg> <span id="power">Special</span></div><div id="bar"><div></div></div></section>
+  <div class="speed"><strong id="speed"></strong> km/h</div>
+  <div id="trick"></div><div id="hint"></div>
+  <div id="streaks"></div>
+</div>
+<nav>
+  <button class="round" id="audio" title="Mute" aria-label="Mute"><svg><use href="#speaker"/></svg></button>
+  <button class="round" id="full" title="Fullscreen" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+  <button class="round" id="hold" hidden title="Pause" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+</nav>
+<div id="shade" hidden>
+  <section class="panel" id="controls" hidden>
+    <h2>Controls</h2>
+    <p>Score big in 90 seconds. Link tricks for up to 5× points.</p>
+    <table>
+      <thead><tr><th>Move</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
+      <tbody>
+        <tr><td>Steer</td><td>A / D or ← / →</td><td>Left stick</td></tr>
+        <tr><td>Pump for speed</td><td>W or ↑</td><td>RT</td></tr>
+        <tr><td>Launch</td><td>Space</td><td>A</td></tr>
+        <tr><td>Grab in air</td><td>Hold E</td><td>Hold X</td></tr>
+        <tr><td>Spin in air</td><td>Q / R</td><td>LB / RB</td></tr>
+        <tr><td>Barrel tuck</td><td>Hold S or ↓</td><td>Hold LT</td></tr>
+        <tr><td>Special</td><td>Shift</td><td>Y</td></tr>
+        <tr><td>Pause</td><td>Esc or P</td><td>Menu</td></tr>
+      </tbody>
+    </table>
+    <p>Ride right for higher airs. Stay near the middle and tuck as the lip curls over you. Land tricks to charge your special.</p>
+    <button class="primary" id="back">Back</button>
+  </section>
+  <section class="panel" id="menu" hidden>
+    <h2 id="headline"></h2>
+    <p id="result"></p>
+    <button class="primary" id="resume">Resume</button>
+    <button class="plain" id="restart">Restart ride</button>
+    <button class="plain" data-help>Controls</button>
+    <button class="plain" id="exit">Main menu</button>
+  </section>
+</div>
+<div id="status" role="status" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

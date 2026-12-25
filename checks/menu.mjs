@@ -1,0 +1,38 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+  const page=await browser.newPage({viewport:{width:1100,height:720}})
+  // Shorten the timer for this UI test. The simulation suite covers the full run.
+  await page.route('**/src/ride.js*',async route=>{
+    const response=await route.fetch()
+    const text=await response.text()
+    await route.fulfill({response,body:text.replace(/duration\s*=\s*90/,'duration=3')})
+  })
+  await page.goto('http://127.0.0.1:5173/')
+  await page.click('#audio')
+  assert.equal(await page.getAttribute('#audio','title'),'Unmute')
+  await page.click('#start')
+  await page.waitForSelector('#hud')
+  await page.keyboard.press('Space')
+  await page.keyboard.down('e')
+  await page.waitForSelector('body[data-screen="end"]',{timeout:25000})
+  const best=await page.evaluate(()=>Number(localStorage.krabiBest))
+  console.log('End screen',await page.innerText('#menu'))
+  assert.ok(best>150)
+  await page.click('#resume')
+  await page.waitForSelector('#hud')
+  assert.equal(await page.innerText('#clock'),'0:03')
+  await page.keyboard.press('Escape')
+  await page.click('#menu [data-help]')
+  await page.click('#back')
+  await page.click('#restart')
+  await page.waitForSelector('#hud')
+  await page.click('#hold')
+  await page.click('#exit')
+  await page.reload()
+  await page.waitForSelector('#start')
+  assert.equal(await page.innerText('.best'),String(best))
+  assert.equal(await page.getAttribute('#audio','title'),'Unmute')
+  console.log('Replay, pause, guide, restart, exit, score and mute persistence passed')
+}finally{await browser.close()}
